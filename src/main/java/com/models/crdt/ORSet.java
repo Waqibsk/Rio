@@ -1,6 +1,9 @@
 package com.models.crdt;
 
 import java.util.*;
+import java.util.stream.Collectors;
+
+import com.models.CanonicalState;
 
 public class ORSet<E> implements DeltaCRDT<ORSet<E>> {
   public record Dot(String nodeId, long seq) {
@@ -67,6 +70,16 @@ public class ORSet<E> implements DeltaCRDT<ORSet<E>> {
 
   private boolean hasSeen(Dot dot) {
     return causalContext.getOrDefault(dot.nodeId(), 0L) >= dot.seq();
+  }
+
+  public String canonicalState() {
+    String entriesState = entries.entrySet().stream()
+        .sorted(Comparator.comparing(entry -> CanonicalState.object(entry.getKey())))
+        .map(entry -> CanonicalState.object(entry.getKey()) + "->"
+            + CanonicalState.values(entry.getValue(),
+                dot -> CanonicalState.string(dot.nodeId()) + "#" + dot.seq()))
+        .collect(Collectors.joining(",", "[", "]"));
+    return "entries=" + entriesState + ",context=" + CanonicalState.longs(causalContext);
   }
 
   @Override

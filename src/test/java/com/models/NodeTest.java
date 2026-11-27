@@ -1,6 +1,7 @@
 package com.models;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,21 @@ class TestNodeCounterIncrement {
     // node2.sampleCount.printMaps();
 
     assertEquals(node2.sampleCount.value(), 14);
+  }
+
+  @Test
+  void merkleRootTracksNodeState() {
+    Node node = new Node("1", "running");
+    String initialRoot = node.merkleRoot();
+
+    assertEquals(initialRoot, node.merkleRoot());
+
+    node.sampleCount.increment(4);
+    assertNotEquals(initialRoot, node.merkleRoot());
+
+    Node replica = new Node("1", "running");
+    replica.sampleCount.increment(4);
+    assertEquals(node.merkleRoot(), replica.merkleRoot());
   }
 
 }

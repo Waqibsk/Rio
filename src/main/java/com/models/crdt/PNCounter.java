@@ -4,6 +4,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.models.CanonicalState;
+
 public class PNCounter implements DeltaCRDT<PNCounter> {
   private final String nodeId;
   private final Map<String, Long> pMap = new HashMap<>();
@@ -65,6 +67,10 @@ public class PNCounter implements DeltaCRDT<PNCounter> {
     long pSum = pMap.values().stream().mapToLong(Long::longValue).sum();
     long nSum = nMap.values().stream().mapToLong(Long::longValue).sum();
     return pSum - nSum;
+  }
+
+  public String canonicalState() {
+    return "p=" + CanonicalState.longs(pMap) + ",n=" + CanonicalState.longs(nMap);
   }
 
   public PNCounter emptyDelta() {

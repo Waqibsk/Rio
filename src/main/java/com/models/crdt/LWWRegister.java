@@ -1,5 +1,7 @@
 package com.models.crdt;
 
+import com.models.CanonicalState;
+
 public class LWWRegister<V> implements DeltaCRDT<LWWRegister<V>> {
   private final String nodeId;
   private V value;
@@ -48,6 +50,12 @@ public class LWWRegister<V> implements DeltaCRDT<LWWRegister<V>> {
   @Override
   public boolean isEmpty() {
     return timestamp == -1L;
+  }
+
+  public String canonicalState() {
+    return "value=" + CanonicalState.object(value)
+        + ",timestamp=" + timestamp
+        + ",writer=" + CanonicalState.string(writerId);
   }
 
   public V get() {
