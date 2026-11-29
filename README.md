@@ -1,5 +1,7 @@
-# Rio
-
+# Rio: Distributed Sync Engine
+<p  align="center">
+<img width="383" height="306" alt="bird" src="https://github.com/user-attachments/assets/d2bfd1c2-e3f2-414c-821c-6e4e075184fa" />
+</p>
 A Java 21 playground for a small CRDT sync engine. It started with the wire
 format and append-only log, then grew a TCP relay that can handle clients
 reconnecting in bursts without falling over.
