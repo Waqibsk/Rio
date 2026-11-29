@@ -1,0 +1,12 @@
+package com.protocol;
+
+/** Signals a malformed frame, a failed integrity check, or an unsupported encoding. */
+public class ProtocolException extends RuntimeException {
+  public ProtocolException(String message) {
+    super(message);
+  }
+
+  public ProtocolException(String message, Throwable cause) {
+    super(message, cause);
+  }
+}
