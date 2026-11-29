@@ -13,6 +13,27 @@ public class LWWRegister<V> implements DeltaCRDT<LWWRegister<V>> {
     this.timestamp = -1L;
   }
 
+  public String nodeId() {
+    return nodeId;
+  }
+
+  public long timestamp() {
+    return timestamp;
+  }
+
+  public String writerId() {
+    return writerId;
+  }
+
+  public static LWWRegister<String> fromStringState(String nodeId, String value,
+      long timestamp, String writerId) {
+    LWWRegister<String> register = new LWWRegister<>(nodeId);
+    register.value = value;
+    register.timestamp = timestamp;
+    register.writerId = writerId;
+    return register;
+  }
+
   public LWWRegister<V> set(V newValue, long currentTimestamp) {
     if (shouldOverwrite(currentTimestamp, this.nodeId)) {
       this.value = newValue;

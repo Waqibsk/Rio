@@ -19,6 +19,26 @@ public class ORSet<E> implements DeltaCRDT<ORSet<E>> {
     this.nodeId = nodeId;
   }
 
+  public String nodeId() {
+    return nodeId;
+  }
+
+  public Map<E, Set<Dot>> entriesView() {
+    return Collections.unmodifiableMap(entries);
+  }
+
+  public Map<String, Long> causalContext() {
+    return Collections.unmodifiableMap(causalContext);
+  }
+
+  public static ORSet<String> fromStringState(String nodeId, Map<String, Set<Dot>> entries,
+      Map<String, Long> causalContext) {
+    ORSet<String> set = new ORSet<>(nodeId);
+    set.entries.putAll(entries);
+    set.causalContext.putAll(causalContext);
+    return set;
+  }
+
   public ORSet<E> add(E element) {
     long nextSeq = ++localSeq;
     Dot dot = new Dot(this.nodeId, nextSeq);

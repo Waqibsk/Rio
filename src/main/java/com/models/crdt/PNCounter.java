@@ -15,6 +15,17 @@ public class PNCounter implements DeltaCRDT<PNCounter> {
     this.nodeId = nodeId;
   }
 
+  public String nodeId() {
+    return nodeId;
+  }
+
+  public static PNCounter fromState(String nodeId, Map<String, Long> pMap, Map<String, Long> nMap) {
+    PNCounter counter = new PNCounter(nodeId);
+    counter.pMap.putAll(pMap);
+    counter.nMap.putAll(nMap);
+    return counter;
+  }
+
   public void printMaps() {
     System.out.println("PNCounter[" + nodeId + "] pMap=" + pMap + ", nMap=" + nMap);
   }
